@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Neon Bar & Burger VR - 3D WebXR</title>
+  <title>Neon Bar & Burger VR - Clientes 3D + Música</title>
   <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
 </head>
 <body>
@@ -16,73 +16,97 @@
     <a-light id="accentLeft" type="point" position="-2.2 2.3 -1.2" color="#00c2ff" intensity="1.2" distance="7"></a-light>
     <a-light id="accentRight" type="point" position="2.2 2.3 -1.2" color="#ff6ad5" intensity="1.2" distance="7"></a-light>
 
-    <!-- ================== SELETOR DE LOJA (SEMPRE VISÍVEL) ================== -->
-    <a-entity position="-1.55 2.05 -1.65" rotation="0 22 0">
-      <a-plane width="0.95" height="0.65" color="#120d21" opacity="0.94"></a-plane>
-      <a-text value="TROCAR LOJA" position="0 0.22 0.02" align="center" color="#ffffff" width="1.9"></a-text>
+    <!-- ================== CLIENTE 3D ATRÁS DO BALCÃO ================== -->
+    <a-entity id="customer" position="0 0 -1.95"
+              animation__idle="property: position; from: 0 0 -1.95; to: 0 0.04 -1.95; dur: 484; dir: alternate; loop: true; easing: easeInOutSine">
+      <!-- Tronco / Camiseta -->
+      <a-cylinder id="custBody" radius="0.24" height="0.62" position="0 1.05 0" color="#00c2ff" roughness="0.6"></a-cylinder>
+      <!-- Cabeça -->
+      <a-sphere id="custHead" radius="0.20" position="0 1.56 0" color="#f1c27d" roughness="0.5"></a-sphere>
+      <!-- Cabelo / Boné estilizado -->
+      <a-sphere id="custHair" radius="0.21" position="0 1.63 -0.02" theta-length="75" color="#ff6ad5" roughness="0.7"></a-sphere>
+      <!-- Olhos -->
+      <a-sphere radius="0.028" position="-0.07 1.58 0.17" color="#111111"></a-sphere>
+      <a-sphere radius="0.028" position="0.07 1.58 0.17" color="#111111"></a-sphere>
+      <!-- Boca (muda de cor/formato no feedback) -->
+      <a-box id="custMouth" width="0.08" height="0.02" depth="0.02" position="0 1.49 0.18" color="#331111"></a-box>
+      <!-- Braços -->
+      <a-cylinder id="custArmL" radius="0.065" height="0.45" position="-0.30 1.08 0.06" rotation="25 0 18" color="#00c2ff"></a-cylinder>
+      <a-cylinder id="custArmR" radius="0.065" height="0.45" position="0.30 1.08 0.06" rotation="25 0 -18" color="#00c2ff"></a-cylinder>
 
-      <!-- Botão Bar -->
-      <a-entity id="btnModeBar" class="clickable" position="0 0.02 0.02">
-        <a-box width="0.78" height="0.16" depth="0.04" color="#ff6ad5" material="emissive: #ff6ad5; emissiveIntensity: 0.35"></a-box>
+      <!-- Balão de Fala 3D acima do cliente -->
+      <a-entity id="speechBubble" position="0 2.08 0.15">
+        <a-plane width="1.95" height="0.48" color="#ffffff" opacity="0.96"></a-plane>
+        <a-box position="0 0 -0.01" width="2.0" height="0.53" depth="0.01" color="#5ce1e6"></a-box>
+        <a-triangle vertex-a="-0.1 -0.24 0" vertex-b="0.1 -0.24 0" vertex-c="0 -0.36 0" color="#ffffff"></a-triangle>
+        <a-text id="bubbleText" value="Quero um Neon Roxo!" position="0 0.06 0.02" align="center" color="#120d21" width="2.3"></a-text>
+        <a-text id="bubbleRecipe" value="1x Azul + 1x Vermelho + Gelo" position="0 -0.11 0.02" align="center" color="#6c3fd1" width="1.9"></a-text>
+      </a-entity>
+    </a-entity>
+
+    <!-- ================== SELETOR DE LOJA + MÚSICA ================== -->
+    <a-entity position="-1.55 2.02 -1.65" rotation="0 22 0">
+      <a-plane width="0.98" height="0.88" color="#120d21" opacity="0.94"></a-plane>
+      <a-text value="CONTROLES" position="0 0.33 0.02" align="center" color="#ffffff" width="1.9"></a-text>
+
+      <a-entity id="btnModeBar" class="clickable" position="0 0.14 0.02">
+        <a-box width="0.80" height="0.16" depth="0.04" color="#ff6ad5" material="emissive: #ff6ad5; emissiveIntensity: 0.35"></a-box>
         <a-text value="NEON BAR" position="0 0 0.03" align="center" color="#ffffff" width="1.7"></a-text>
       </a-entity>
 
-      <!-- Botão Hamburgueria -->
-      <a-entity id="btnModeBurger" class="clickable" position="0 -0.18 0.02">
-        <a-box width="0.78" height="0.16" depth="0.04" color="#ff8c00" material="emissive: #ff8c00; emissiveIntensity: 0.35"></a-box>
+      <a-entity id="btnModeBurger" class="clickable" position="0 -0.06 0.02">
+        <a-box width="0.80" height="0.16" depth="0.04" color="#ff8c00" material="emissive: #ff8c00; emissiveIntensity: 0.35"></a-box>
         <a-text value="HAMBURGUERIA" position="0 0 0.03" align="center" color="#ffffff" width="1.65"></a-text>
       </a-entity>
+
+      <a-entity id="btnMusic" class="clickable" position="0 -0.28 0.02">
+        <a-box id="btnMusicBox" width="0.80" height="0.16" depth="0.04" color="#00c2ff" material="emissive: #00c2ff; emissiveIntensity: 0.4"></a-box>
+        <a-text id="btnMusicLabel" value="MUSICA: ON" position="0 0 0.03" align="center" color="#ffffff" width="1.65"></a-text>
+      </a-entity>
+    </a-entity>
+
+    <!-- ================== PLACAR FLUTUANTE À DIREITA ================== -->
+    <a-entity position="1.55 2.02 -1.65" rotation="0 -22 0">
+      <a-plane width="0.98" height="0.62" color="#120d21" opacity="0.94"></a-plane>
+      <a-box position="0 0.31 0.01" width="1.0" height="0.025" depth="0.02" color="#5ce1e6" material="emissive: #5ce1e6; emissiveIntensity: 1.2"></a-box>
+      <a-text value="PLACAR" position="0 0.19 0.02" align="center" color="#a799c8" width="1.9"></a-text>
+      <a-text id="scoreVal" value="0 pts" position="0 0.0 0.02" align="center" color="#5ce1e6" width="2.8"></a-text>
+      <a-text id="servedVal" value="Clientes: 0" position="0 -0.18 0.02" align="center" color="#ff6ad5" width="1.9"></a-text>
     </a-entity>
 
     <!-- ================== CENÁRIO BASE COMPARTILHADO ================== -->
     <a-plane position="0 0 0" rotation="-90 0 0" width="14" height="14" color="#140f24" metalness="0.25" roughness="0.65" shadow="receive: true"></a-plane>
-    <a-plane id="backWall" position="0 2.2 -2.6" width="10" height="4.4" color="#1a1230" roughness="0.85"></a-plane>
+    <a-plane id="backWall" position="0 2.2 -3.2" width="10" height="4.4" color="#1a1230" roughness="0.85"></a-plane>
 
-    <!-- Letreiro da Loja -->
-    <a-text id="shopSign" value="NEON BAR VR" position="0 3.05 -2.5" align="center" color="#ff6ad5" width="6.5" font="mozillavr"></a-text>
-    <a-box id="signBar" position="0 2.75 -2.52" width="3.5" height="0.06" depth="0.06" color="#5ce1e6" material="emissive: #5ce1e6; emissiveIntensity: 1.5"></a-box>
+    <a-text id="shopSign" value="NEON BAR VR" position="0 3.05 -3.1" align="center" color="#ff6ad5" width="6.5" font="mozillavr"></a-text>
+    <a-box id="signBar" position="0 2.75 -3.12" width="3.5" height="0.06" depth="0.06" color="#5ce1e6" material="emissive: #5ce1e6; emissiveIntensity: 1.5"></a-box>
 
-    <!-- Prateleira de fundo com garrafas/temperos decorativos -->
-    <a-box position="0 1.48 -2.3" width="4.4" height="0.08" depth="0.45" color="#33201b" roughness="0.7"></a-box>
-    <a-cylinder position="-1.4 1.66 -2.3" radius="0.05" height="0.28" color="#00c2ff" opacity="0.75"></a-cylinder>
-    <a-cylinder position="-1.22 1.63 -2.3" radius="0.045" height="0.22" color="#ff2e63" opacity="0.75"></a-cylinder>
-    <a-cylinder position="1.22 1.65 -2.3" radius="0.05" height="0.26" color="#ffd000" opacity="0.75"></a-cylinder>
-    <a-cylinder position="1.4 1.68 -2.3" radius="0.045" height="0.32" color="#9b5de5" opacity="0.75"></a-cylinder>
+    <!-- Prateleira de fundo -->
+    <a-box position="0 1.48 -2.95" width="4.4" height="0.08" depth="0.45" color="#33201b" roughness="0.7"></a-box>
+    <a-cylinder position="-1.4 1.66 -2.95" radius="0.05" height="0.28" color="#00c2ff" opacity="0.75"></a-cylinder>
+    <a-cylinder position="-1.22 1.63 -2.95" radius="0.045" height="0.22" color="#ff2e63" opacity="0.75"></a-cylinder>
+    <a-cylinder position="1.22 1.65 -2.95" radius="0.05" height="0.26" color="#ffd000" opacity="0.75"></a-cylinder>
+    <a-cylinder position="1.4 1.68 -2.95" radius="0.045" height="0.32" color="#9b5de5" opacity="0.75"></a-cylinder>
 
-    <!-- Balcão Principal com acabamento metálico -->
+    <!-- Balcão Principal -->
     <a-box id="counterBase" position="0 0.5 -1.1" width="3.8" height="1.0" depth="0.95" color="#2b1a16" roughness="0.55" shadow="cast: true; receive: true"></a-box>
     <a-box id="counterTop" position="0 1.02 -1.1" width="3.95" height="0.06" depth="1.05" color="#4a2e27" metalness="0.15" roughness="0.35" shadow="receive: true"></a-box>
     <a-box id="counterLed" position="0 0.96 -0.60" width="3.75" height="0.03" depth="0.03" color="#ff6ad5" material="emissive: #ff6ad5; emissiveIntensity: 1.8"></a-box>
 
-    <!-- ================== PAINEL DE PEDIDOS FLUTUANTE ================== -->
-    <a-entity position="0 2.08 -1.9">
-      <a-plane width="2.55" height="0.9" color="#120d21" opacity="0.94"></a-plane>
-      <a-box id="panelBorderTop" position="0 0.45 0.01" width="2.6" height="0.03" depth="0.02" color="#5ce1e6" material="emissive: #5ce1e6; emissiveIntensity: 1.2"></a-box>
-      <a-box id="panelBorderBot" position="0 -0.45 0.01" width="2.6" height="0.03" depth="0.02" color="#5ce1e6" material="emissive: #5ce1e6; emissiveIntensity: 1.2"></a-box>
-
-      <a-text value="PEDIDO DO CLIENTE" position="0 0.32 0.02" align="center" color="#a799c8" width="2.3"></a-text>
-      <a-text id="orderName" value="Carregando..." position="0 0.09 0.02" align="center" color="#ffffff" width="4.4"></a-text>
-      <a-text id="orderRecipe" value="..." position="0 -0.14 0.02" align="center" color="#5ce1e6" width="2.9"></a-text>
-      <a-text id="hudStats" value="Pontos: 0 | Entregues: 0" position="0 -0.34 0.02" align="center" color="#ff6ad5" width="2.3"></a-text>
-    </a-entity>
-
-    <!-- Feedback 3D acima do balcão -->
-    <a-text id="feedbackText" value="" position="0 1.62 -1.05" align="center" color="#5ce1e6" width="3.4" visible="false"></a-text>
+    <!-- Feedback 3D -->
+    <a-text id="feedbackText" value="" position="0 1.56 -1.05" align="center" color="#5ce1e6" width="3.4" visible="false"></a-text>
 
     <!-- ================== MODO 1: NEON BAR ================== -->
     <a-entity id="barShop" visible="true">
-      <!-- Copo Central -->
       <a-entity id="glassGroup" position="0 1.05 -1.05">
         <a-cylinder radius="0.115" height="0.02" position="0 0.01 0" color="#d9f4ff" opacity="0.7" metalness="0.3"></a-cylinder>
         <a-cylinder radius="0.12" height="0.35" position="0 0.175 0" color="#e0f7ff" opacity="0.2" open-ended="true" side="double" metalness="0.2" roughness="0.08"></a-cylinder>
-        <!-- Borda metálica do copo -->
         <a-torus radius="0.12" radius-tubular="0.006" rotation="90 0 0" position="0 0.35 0" color="#ffffff" opacity="0.6"></a-torus>
         <a-cylinder id="liquid" radius="0.11" height="0.001" position="0 0.02 0" color="#00c2ff" visible="false" opacity="0.92"></a-cylinder>
         <a-entity id="iceContainer"></a-entity>
         <a-cylinder id="pourStream" radius="0.018" height="0.46" position="0 0.49 0" color="#00c2ff" visible="false" material="emissive: #00c2ff; emissiveIntensity: 0.7"></a-cylinder>
       </a-entity>
 
-      <!-- Garrafa Azul -->
       <a-entity id="bottleAzul" class="clickable" position="-0.78 1.05 -1.05" data-color="azul" data-hex="#00c2ff"
                 animation__tilt="property: rotation; to: 0 0 -55; dur: 180; dir: alternate; loop: 2; startEvents: tilt">
         <a-cylinder radius="0.075" height="0.30" position="0 0.15 0" color="#00c2ff" opacity="0.88" metalness="0.15" roughness="0.15" material="emissive: #00c2ff; emissiveIntensity: 0.25"></a-cylinder>
@@ -91,7 +115,6 @@
         <a-text value="Curacau\n(Azul)" position="0 0.56 0" align="center" color="#00c2ff" width="1.6"></a-text>
       </a-entity>
 
-      <!-- Garrafa Vermelha -->
       <a-entity id="bottleVermelho" class="clickable" position="-0.50 1.05 -1.05" data-color="vermelho" data-hex="#ff2e63"
                 animation__tilt="property: rotation; to: 0 0 -55; dur: 180; dir: alternate; loop: 2; startEvents: tilt">
         <a-cylinder radius="0.075" height="0.30" position="0 0.15 0" color="#ff2e63" opacity="0.88" metalness="0.15" roughness="0.15" material="emissive: #ff2e63; emissiveIntensity: 0.25"></a-cylinder>
@@ -100,7 +123,6 @@
         <a-text value="Groselha\n(Vermelho)" position="0 0.56 0" align="center" color="#ff2e63" width="1.6"></a-text>
       </a-entity>
 
-      <!-- Garrafa Amarela -->
       <a-entity id="bottleAmarelo" class="clickable" position="-0.22 1.05 -1.05" data-color="amarelo" data-hex="#ffd000"
                 animation__tilt="property: rotation; to: 0 0 -55; dur: 180; dir: alternate; loop: 2; startEvents: tilt">
         <a-cylinder radius="0.075" height="0.30" position="0 0.15 0" color="#ffd000" opacity="0.88" metalness="0.15" roughness="0.15" material="emissive: #ffd000; emissiveIntensity: 0.25"></a-cylinder>
@@ -109,7 +131,6 @@
         <a-text value="Laranja\n(Amarelo)" position="0 0.56 0" align="center" color="#ffd000" width="1.6"></a-text>
       </a-entity>
 
-      <!-- Balde de Gelo -->
       <a-entity id="btnIce" class="clickable" position="0.40 1.05 -1.05">
         <a-cylinder radius="0.115" height="0.17" position="0 0.085 0" color="#9be7ff" opacity="0.85" metalness="0.35" roughness="0.2"></a-cylinder>
         <a-box width="0.06" height="0.06" depth="0.06" position="-0.03 0.18 0.01" rotation="20 35 10" color="#e8faff"></a-box>
@@ -120,15 +141,12 @@
 
     <!-- ================== MODO 2: HAMBURGUERIA ================== -->
     <a-entity id="burgerShop" visible="false">
-      <!-- Prato / Bandeja Central -->
       <a-entity id="plateGroup" position="0 1.05 -1.05">
         <a-cylinder radius="0.24" height="0.025" position="0 0.012 0" color="#f0f0f0" roughness="0.3" metalness="0.1" shadow="receive: true"></a-cylinder>
         <a-torus radius="0.23" radius-tubular="0.012" rotation="90 0 0" position="0 0.026 0" color="#d8d8d8"></a-torus>
-        <!-- Onde as camadas do hambúrguer são empilhadas -->
         <a-entity id="burgerStack"></a-entity>
       </a-entity>
 
-      <!-- Ingredientes à esquerda -->
       <a-entity id="ingPao" class="clickable" position="-0.85 1.05 -1.05" data-ing="pao">
         <a-cylinder radius="0.12" height="0.055" position="0 0.03 0" color="#d98a36" roughness="0.8"></a-cylinder>
         <a-sphere radius="0.11" position="0 0.055 0" theta-length="65" color="#e69a45" roughness="0.8"></a-sphere>
@@ -145,7 +163,6 @@
         <a-text value="QUEIJO" position="0 0.20 0" align="center" color="#ffe042" width="2.0"></a-text>
       </a-entity>
 
-      <!-- Ingredientes à direita -->
       <a-entity id="ingAlface" class="clickable" position="0.40 1.05 -1.05" data-ing="alface">
         <a-cylinder radius="0.12" height="0.025" position="0 0.02 0" color="#3bc44b" roughness="0.85"></a-cylinder>
         <a-text value="ALFACE" position="0 0.20 0" align="center" color="#66e875" width="2.0"></a-text>
@@ -153,13 +170,11 @@
     </a-entity>
 
     <!-- ================== AÇÕES COMPARTILHADAS ================== -->
-    <!-- Descartar -->
     <a-entity id="btnClear" class="clickable" position="0.72 1.05 -1.05">
       <a-box width="0.24" height="0.09" depth="0.24" position="0 0.045 0" color="#443c68" metalness="0.2" roughness="0.5"></a-box>
       <a-text value="DESCARTAR" position="0 0.22 0" align="center" color="#d0c8ff" width="1.7"></a-text>
     </a-entity>
 
-    <!-- Campainha / Servir -->
     <a-entity id="btnServe" class="clickable" position="1.05 1.05 -1.05">
       <a-cylinder radius="0.125" height="0.05" position="0 0.025 0" color="#ff6ad5" material="emissive: #ff6ad5; emissiveIntensity: 0.45"></a-cylinder>
       <a-sphere radius="0.075" position="0 0.055 0" theta-length="90" color="#ffd6f5" metalness="0.8" roughness="0.15"></a-sphere>
@@ -178,83 +193,144 @@
   </a-scene>
 
   <script>
-    // ================== SINTETIZADOR DE ÁUDIO REALISTA (WEB AUDIO API) ==================
+    // ================== SINTETIZADOR DE ÁUDIO + MÚSICA DE BALADA (124 BPM) ==================
     let audioCtx = null;
+    let musicEnabled = true;
+    let musicTimer = null;
+    let beatStep = 0;
+
     function getAudio() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === "suspended") audioCtx.resume();
       return audioCtx;
     }
 
-    function playSound(type) {
-      const ctx = getAudio();
-      const now = ctx.currentTime;
+    function playKick(ctx, t) {
+      const osc = ctx.createOscillator(); const gain = ctx.createGain();
+      osc.frequency.setValueAtTime(145, t); osc.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+      gain.gain.setValueAtTime(0.32, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+      osc.connect(gain).connect(ctx.destination); osc.start(t); osc.stop(t + 0.29);
+    }
 
-      if (type === "pour") {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(320, now);
-        osc.frequency.exponentialRampToValueAtTime(620, now + 0.18);
-        gain.gain.setValueAtTime(0.12, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-        osc.connect(gain).connect(ctx.destination);
-        osc.start(now); osc.stop(now + 0.22);
-      } else if (type === "ice") {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(1400, now);
-        osc.frequency.exponentialRampToValueAtTime(900, now + 0.09);
-        gain.gain.setValueAtTime(0.15, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-        osc.connect(gain).connect(ctx.destination);
-        osc.start(now); osc.stop(now + 0.13);
-      } else if (type === "stack") {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(190, now);
-        osc.frequency.exponentialRampToValueAtTime(110, now + 0.08);
-        gain.gain.setValueAtTime(0.18, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-        osc.connect(gain).connect(ctx.destination);
-        osc.start(now); osc.stop(now + 0.11);
-      } else if (type === "success") {
-        [660, 880, 1175].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, now + i * 0.07);
-          gain.gain.setValueAtTime(0.15, now + i * 0.07);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.25);
-          osc.connect(gain).connect(ctx.destination);
-          osc.start(now + i * 0.07); osc.stop(now + i * 0.07 + 0.26);
-        });
-      } else if (type === "error") {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(180, now);
-        osc.frequency.linearRampToValueAtTime(120, now + 0.25);
-        gain.gain.setValueAtTime(0.12, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-        osc.connect(gain).connect(ctx.destination);
-        osc.start(now); osc.stop(now + 0.3);
-      } else if (type === "switch") {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(520, now);
-        osc.frequency.exponentialRampToValueAtTime(780, now + 0.12);
-        gain.gain.setValueAtTime(0.12, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-        osc.connect(gain).connect(ctx.destination);
-        osc.start(now); osc.stop(now + 0.16);
+    function playHiHat(ctx, t) {
+      const bufferSize = ctx.sampleRate * 0.05;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+      const noise = ctx.createBufferSource(); noise.buffer = buffer;
+      const filter = ctx.createBiquadFilter(); filter.type = "highpass"; filter.frequency.value = 7500;
+      const gain = ctx.createGain(); gain.gain.setValueAtTime(0.06, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+      noise.connect(filter).connect(gain).connect(ctx.destination); noise.start(t);
+    }
+
+    function playBass(ctx, t, freq) {
+      const osc = ctx.createOscillator(); const filter = ctx.createBiquadFilter(); const gain = ctx.createGain();
+      osc.type = "sawtooth"; osc.frequency.setValueAtTime(freq, t);
+      filter.type = "lowpass"; filter.frequency.setValueAtTime(520, t); filter.frequency.exponentialRampToValueAtTime(180, t + 0.2);
+      gain.gain.setValueAtTime(0.11, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+      osc.connect(filter).connect(gain).connect(ctx.destination); osc.start(t); osc.stop(t + 0.23);
+    }
+
+    function playSynthPad(ctx, t, notes) {
+      notes.forEach(freq => {
+        const osc = ctx.createOscillator(); const gain = ctx.createGain();
+        osc.type = "triangle"; osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.025, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.85);
+        osc.connect(gain).connect(ctx.destination); osc.start(t); osc.stop(t + 0.9);
+      });
+    }
+
+    function startClubMusic() {
+      if (musicTimer) return;
+      const bassLine = [55, 55, 65.41, 73.42, 55, 55, 82.41, 73.42];
+      const chords = [[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66],[164.81,196,246.94]];
+      musicTimer = setInterval(() => {
+        if (!musicEnabled) return;
+        const ctx = getAudio(); const t = ctx.currentTime; const step = beatStep % 8;
+        if (step % 2 === 0) playKick(ctx, t); else playHiHat(ctx, t);
+        playBass(ctx, t, bassLine[step]);
+        if (step === 0) playSynthPad(ctx, t, chords[Math.floor(beatStep / 8) % chords.length]);
+        if (step % 2 === 0) {
+          const led = document.getElementById("counterLed");
+          const col = currentShop === "bar" ? "#ff6ad5" : "#ff9f1c";
+          led.setAttribute("material", `emissive: ${col}; emissiveIntensity: ${step === 0 ? 2.4 : 1.5}`);
+        }
+        beatStep++;
+      }, 242);
+    }
+
+    function toggleMusic() {
+      musicEnabled = !musicEnabled;
+      const box = document.getElementById("btnMusicBox");
+      const label = document.getElementById("btnMusicLabel");
+      if (musicEnabled) {
+        box.setAttribute("color", "#00c2ff"); box.setAttribute("material", "emissive: #00c2ff; emissiveIntensity: 0.4");
+        label.setAttribute("value", "MUSICA: ON"); startClubMusic();
+      } else {
+        box.setAttribute("color", "#443c68"); box.setAttribute("material", "emissive: #443c68; emissiveIntensity: 0.1");
+        label.setAttribute("value", "MUSICA: OFF");
       }
     }
 
-    // ================== DADOS DAS DUAS LOJAS ==================
+    window.addEventListener("pointerdown", () => { if (musicEnabled) startClubMusic(); }, { once: true });
+
+    // ================== EFEITOS SONOROS ==================
+    function playSound(type) {
+      const ctx = getAudio(); const now = ctx.currentTime;
+      if (type === "pour") {
+        const osc = ctx.createOscillator(); const gain = ctx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(320, now); osc.frequency.exponentialRampToValueAtTime(620, now + 0.18);
+        gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+        osc.connect(gain).connect(ctx.destination); osc.start(now); osc.stop(now + 0.22);
+      } else if (type === "ice") {
+        const osc = ctx.createOscillator(); const gain = ctx.createGain();
+        osc.type = "triangle"; osc.frequency.setValueAtTime(1400, now); osc.frequency.exponentialRampToValueAtTime(900, now + 0.09);
+        gain.gain.setValueAtTime(0.15, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(gain).connect(ctx.destination); osc.start(now); osc.stop(now + 0.13);
+      } else if (type === "stack") {
+        const osc = ctx.createOscillator(); const gain = ctx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(190, now); osc.frequency.exponentialRampToValueAtTime(110, now + 0.08);
+        gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.connect(gain).connect(ctx.destination); osc.start(now); osc.stop(now + 0.11);
+      } else if (type === "success") {
+        [660, 880, 1175].forEach((freq, i) => {
+          const osc = ctx.createOscillator(); const gain = ctx.createGain();
+          osc.type = "sine"; osc.frequency.setValueAtTime(freq, now + i * 0.07);
+          gain.gain.setValueAtTime(0.15, now + i * 0.07); gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.25);
+          osc.connect(gain).connect(ctx.destination); osc.start(now + i * 0.07); osc.stop(now + i * 0.07 + 0.26);
+        });
+      } else if (type === "error") {
+        const osc = ctx.createOscillator(); const gain = ctx.createGain();
+        osc.type = "sawtooth"; osc.frequency.setValueAtTime(180, now); osc.frequency.linearRampToValueAtTime(120, now + 0.25);
+        gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(gain).connect(ctx.destination); osc.start(now); osc.stop(now + 0.3);
+      } else if (type === "switch") {
+        const osc = ctx.createOscillator(); const gain = ctx.createGain();
+        osc.type = "triangle"; osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(780, now + 0.12);
+        gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+        osc.connect(gain).connect(ctx.destination); osc.start(now); osc.stop(now + 0.16);
+      }
+    }
+
+    // ================== CLIENTES 3D ALEATÓRIOS ==================
+    const SHIRT_COLORS = ["#00c2ff", "#ff2e63", "#9b5de5", "#00e676", "#ff9f1c", "#f15bb5"];
+    const HAIR_COLORS = ["#ff6ad5", "#1c1c1c", "#8d5524", "#ffd000", "#5ce1e6", "#ff4d4d"];
+    const SKIN_COLORS = ["#f1c27d", "#ffdbac", "#e0ac69", "#c68642", "#8d5524"];
+
+    function spawnCustomer() {
+      const shirt = SHIRT_COLORS[Math.floor(Math.random() * SHIRT_COLORS.length)];
+      const hair = HAIR_COLORS[Math.floor(Math.random() * HAIR_COLORS.length)];
+      const skin = SKIN_COLORS[Math.floor(Math.random() * SKIN_COLORS.length)];
+      document.getElementById("custBody").setAttribute("color", shirt);
+      document.getElementById("custArmL").setAttribute("color", shirt);
+      document.getElementById("custArmR").setAttribute("color", shirt);
+      document.getElementById("custHair").setAttribute("color", hair);
+      document.getElementById("custHead").setAttribute("color", skin);
+      document.getElementById("custMouth").setAttribute("width", "0.08");
+      document.getElementById("custMouth").setAttribute("color", "#331111");
+    }
+
+    // ================== DADOS DAS LOJAS ==================
     const BAR_ORDERS = [
       { name: "Neon Roxo", colors: { azul: 1, vermelho: 1 }, ice: true },
       { name: "Por do Sol", colors: { vermelho: 1, amarelo: 1 }, ice: false },
@@ -262,31 +338,27 @@
       { name: "Cyber Berry", colors: { vermelho: 2, azul: 1 }, ice: true },
       { name: "Solar Punch", colors: { amarelo: 2, vermelho: 1 }, ice: true }
     ];
-
     const BURGER_ORDERS = [
       { name: "Classic Burger", items: { pao: 2, carne: 1, queijo: 1, alface: 0 } },
       { name: "X-Salada", items: { pao: 2, carne: 1, queijo: 1, alface: 1 } },
       { name: "Duplo Queijo", items: { pao: 2, carne: 2, queijo: 2, alface: 0 } },
       { name: "Smash Simples", items: { pao: 2, carne: 1, queijo: 0, alface: 0 } }
     ];
-
     const COLOR_MAP = { azul: [0, 194, 255], vermelho: [255, 46, 99], amarelo: [255, 208, 0] };
     const LABELS_BAR = { azul: "Azul", vermelho: "Vermelho", amarelo: "Amarelo" };
     const LABELS_BURGER = { pao: "Pao", carne: "Carne", queijo: "Queijo", alface: "Alface" };
 
-    // ================== ESTADO DO JOGO ==================
-    let currentShop = "bar"; // "bar" | "burger"
+    let currentShop = "bar";
     let currentOrder = null;
     let glass = { azul: 0, vermelho: 0, amarelo: 0, ice: 0 };
     let burger = { pao: 0, carne: 0, queijo: 0, alface: 0, height: 0.026 };
-    let score = 0;
-    let served = 0;
-    let streamTimer = null;
-    let feedbackTimer = null;
+    let score = 0; let served = 0;
+    let streamTimer = null; let feedbackTimer = null;
 
-    const orderNameEl = document.getElementById("orderName");
-    const orderRecipeEl = document.getElementById("orderRecipe");
-    const hudStatsEl = document.getElementById("hudStats");
+    const bubbleTextEl = document.getElementById("bubbleText");
+    const bubbleRecipeEl = document.getElementById("bubbleRecipe");
+    const scoreValEl = document.getElementById("scoreVal");
+    const servedValEl = document.getElementById("servedVal");
     const liquidEl = document.getElementById("liquid");
     const iceContainerEl = document.getElementById("iceContainer");
     const pourStreamEl = document.getElementById("pourStream");
@@ -302,53 +374,47 @@
     }
 
     function updateStats() {
-      hudStatsEl.setAttribute("value", `Pontos: ${score} | Entregues: ${served}`);
+      scoreValEl.setAttribute("value", `${score} pts`);
+      servedValEl.setAttribute("value", `Clientes: ${served}`);
     }
 
-    // ================== TROCA DE LOJA ==================
     function switchShop(shop) {
       if (currentShop === shop) return;
       currentShop = shop;
       playSound("switch");
-
       const isBar = shop === "bar";
       document.getElementById("barShop").setAttribute("visible", isBar);
       document.getElementById("burgerShop").setAttribute("visible", !isBar);
-
       document.getElementById("shopSign").setAttribute("value", isBar ? "NEON BAR VR" : "BURGER HOUSE VR");
       document.getElementById("shopSign").setAttribute("color", isBar ? "#ff6ad5" : "#ff9f1c");
       document.getElementById("counterLed").setAttribute("color", isBar ? "#ff6ad5" : "#ff9f1c");
-      document.getElementById("counterLed").setAttribute("material", `emissive: ${isBar ? "#ff6ad5" : "#ff9f1c"}; emissiveIntensity: 1.8`);
-      document.getElementById("panelBorderTop").setAttribute("color", isBar ? "#5ce1e6" : "#ff9f1c");
-      document.getElementById("panelBorderBot").setAttribute("color", isBar ? "#5ce1e6" : "#ff9f1c");
       document.getElementById("accentLeft").setAttribute("color", isBar ? "#00c2ff" : "#ff9f1c");
       document.getElementById("accentRight").setAttribute("color", isBar ? "#ff6ad5" : "#ff3b30");
-
       clearCurrent();
       nextOrder();
       showFeedback(isBar ? "Bem-vindo ao Bar!" : "Bem-vindo a Hamburgueria!", isBar ? "#5ce1e6" : "#ff9f1c");
     }
 
     function nextOrder() {
+      spawnCustomer();
       if (currentShop === "bar") {
         currentOrder = BAR_ORDERS[Math.floor(Math.random() * BAR_ORDERS.length)];
-        orderNameEl.setAttribute("value", currentOrder.name);
+        bubbleTextEl.setAttribute("value", `Quero um ${currentOrder.name}!`);
         const parts = [];
         for (const [col, qty] of Object.entries(currentOrder.colors)) parts.push(`${qty}x ${LABELS_BAR[col]}`);
         parts.push(currentOrder.ice ? "Com gelo" : "Sem gelo");
-        orderRecipeEl.setAttribute("value", parts.join("  +  "));
+        bubbleRecipeEl.setAttribute("value", parts.join(" + "));
       } else {
         currentOrder = BURGER_ORDERS[Math.floor(Math.random() * BURGER_ORDERS.length)];
-        orderNameEl.setAttribute("value", currentOrder.name);
+        bubbleTextEl.setAttribute("value", `Me ve um ${currentOrder.name}!`);
         const parts = [];
         for (const [ing, qty] of Object.entries(currentOrder.items)) {
           if (qty > 0) parts.push(`${qty}x ${LABELS_BURGER[ing]}`);
         }
-        orderRecipeEl.setAttribute("value", parts.join("  +  "));
+        bubbleRecipeEl.setAttribute("value", parts.join(" + "));
       }
     }
 
-    // ================== MECÂNICA DO BAR ==================
     function updateLiquid() {
       const total = glass.azul + glass.vermelho + glass.amarelo;
       if (total === 0) { liquidEl.setAttribute("visible", "false"); return; }
@@ -356,7 +422,6 @@
       liquidEl.setAttribute("visible", "true");
       liquidEl.setAttribute("height", height);
       liquidEl.setAttribute("position", `0 ${0.02 + height / 2} 0`);
-
       let r = 0, g = 0, b = 0;
       for (const [col, qty] of Object.entries({ azul: glass.azul, vermelho: glass.vermelho, amarelo: glass.amarelo })) {
         r += COLOR_MAP[col][0] * qty; g += COLOR_MAP[col][1] * qty; b += COLOR_MAP[col][2] * qty;
@@ -367,9 +432,7 @@
     function pour(bottleEl) {
       const total = glass.azul + glass.vermelho + glass.amarelo;
       if (total >= 4) { showFeedback("Copo cheio!", "#ffd000"); return; }
-      const col = bottleEl.dataset.color;
-      const hex = bottleEl.dataset.hex;
-
+      const col = bottleEl.dataset.color; const hex = bottleEl.dataset.hex;
       playSound("pour");
       bottleEl.emit("tilt");
       pourStreamEl.setAttribute("color", hex);
@@ -377,7 +440,6 @@
       pourStreamEl.setAttribute("visible", "true");
       clearTimeout(streamTimer);
       streamTimer = setTimeout(() => pourStreamEl.setAttribute("visible", "false"), 300);
-
       glass[col]++;
       updateLiquid();
     }
@@ -387,52 +449,40 @@
       playSound("ice");
       glass.ice++;
       const cube = document.createElement("a-box");
-      cube.setAttribute("width", "0.055");
-      cube.setAttribute("height", "0.055");
-      cube.setAttribute("depth", "0.055");
-      cube.setAttribute("color", "#e0f8ff");
-      cube.setAttribute("opacity", "0.85");
+      cube.setAttribute("width", "0.055"); cube.setAttribute("height", "0.055"); cube.setAttribute("depth", "0.055");
+      cube.setAttribute("color", "#e0f8ff"); cube.setAttribute("opacity", "0.85");
       cube.setAttribute("position", `${(Math.random()-0.5)*0.08} ${0.06+glass.ice*0.055} ${(Math.random()-0.5)*0.08}`);
       cube.setAttribute("rotation", `${Math.random()*40} ${Math.random()*40} ${Math.random()*40}`);
       iceContainerEl.appendChild(cube);
     }
 
-    // ================== MECÂNICA DA HAMBURGUERIA ==================
     function addIngredient(type) {
       const total = burger.pao + burger.carne + burger.queijo + burger.alface;
       if (total >= 7) { showFeedback("Torre muito alta!", "#ffd000"); return; }
-
       playSound("stack");
       burger[type]++;
-
       let el;
       if (type === "pao") {
         el = document.createElement("a-cylinder");
-        el.setAttribute("radius", "0.145");
-        el.setAttribute("height", "0.048");
+        el.setAttribute("radius", "0.145"); el.setAttribute("height", "0.048");
         el.setAttribute("color", burger.pao > 1 ? "#e69a45" : "#d98a36");
         el.setAttribute("position", `0 ${burger.height + 0.024} 0`);
         burger.height += 0.048;
       } else if (type === "carne") {
         el = document.createElement("a-cylinder");
-        el.setAttribute("radius", "0.14");
-        el.setAttribute("height", "0.042");
+        el.setAttribute("radius", "0.14"); el.setAttribute("height", "0.042");
         el.setAttribute("color", "#5c2c16");
         el.setAttribute("position", `0 ${burger.height + 0.021} 0`);
         burger.height += 0.042;
       } else if (type === "queijo") {
         el = document.createElement("a-box");
-        el.setAttribute("width", "0.24");
-        el.setAttribute("height", "0.018");
-        el.setAttribute("depth", "0.24");
-        el.setAttribute("color", "#ffd400");
-        el.setAttribute("rotation", `0 ${Math.random()*20} 0`);
+        el.setAttribute("width", "0.24"); el.setAttribute("height", "0.018"); el.setAttribute("depth", "0.24");
+        el.setAttribute("color", "#ffd400"); el.setAttribute("rotation", `0 ${Math.random()*20} 0`);
         el.setAttribute("position", `0 ${burger.height + 0.009} 0`);
         burger.height += 0.018;
       } else if (type === "alface") {
         el = document.createElement("a-cylinder");
-        el.setAttribute("radius", "0.155");
-        el.setAttribute("height", "0.02");
+        el.setAttribute("radius", "0.155"); el.setAttribute("height", "0.02");
         el.setAttribute("color", "#3bc44b");
         el.setAttribute("position", `0 ${burger.height + 0.01} 0`);
         burger.height += 0.02;
@@ -440,7 +490,6 @@
       burgerStackEl.appendChild(el);
     }
 
-    // ================== LIMPAR E SERVIR ==================
     function clearCurrent() {
       if (currentShop === "bar") {
         glass = { azul: 0, vermelho: 0, amarelo: 0, ice: 0 };
@@ -462,34 +511,35 @@
         const n = currentOrder.items;
         ok = burger.pao === n.pao && burger.carne === n.carne && burger.queijo === n.queijo && burger.alface === n.alface;
       }
-
       if (ok) {
-        score += 100; served++;
-        updateStats();
+        score += 100; served++; updateStats();
         playSound("success");
-        showFeedback("+100! Pedido Perfeito!", "#5ce1e6");
+        bubbleTextEl.setAttribute("value", "Obrigado! Ficou otimo!");
+        bubbleRecipeEl.setAttribute("value", "+100 pontos");
+        document.getElementById("custMouth").setAttribute("width", "0.11");
+        document.getElementById("custMouth").setAttribute("color", "#00b86b");
+        showFeedback("+100! Cliente feliz!", "#5ce1e6");
         clearCurrent();
-        nextOrder();
+        setTimeout(nextOrder, 1000);
       } else {
         playSound("error");
+        bubbleTextEl.setAttribute("value", "Nao foi isso que eu pedi!");
+        document.getElementById("custMouth").setAttribute("color", "#ff2e63");
         showFeedback("Pedido errado! Tente de novo", "#ff2e63");
         clearCurrent();
       }
     }
 
-    // ================== EVENTOS DE CLIQUE ==================
     document.getElementById("btnModeBar").addEventListener("click", () => switchShop("bar"));
     document.getElementById("btnModeBurger").addEventListener("click", () => switchShop("burger"));
-
+    document.getElementById("btnMusic").addEventListener("click", toggleMusic);
     document.querySelectorAll("#bottleAzul, #bottleVermelho, #bottleAmarelo").forEach(el => {
       el.addEventListener("click", () => pour(el));
     });
     document.getElementById("btnIce").addEventListener("click", addIce);
-
     document.querySelectorAll("#ingPao, #ingCarne, #ingQueijo, #ingAlface").forEach(el => {
       el.addEventListener("click", () => addIngredient(el.dataset.ing));
     });
-
     document.getElementById("btnClear").addEventListener("click", () => { playSound("error"); clearCurrent(); });
     document.getElementById("btnServe").addEventListener("click", serveCurrent);
 
